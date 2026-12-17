@@ -16,6 +16,10 @@ the notes of the version's GitHub Release.
 - Scene triggers `price_below_threshold` and `tomorrow_prices_available`, scene action `refresh_prices`, dashboard widget `prices`, and a "Test the LichtBlick login" button.
 - Documentation in English, French, German and Spanish.
 
+### Fixed
+
+- Manifest: the e-mail field uses the `string` type (`text` is not accepted by the store).
+
 ### Changed
 
 - The SDK `@gladysassistant/integration-sdk` is at its latest version (0.16.1, unchanged).
