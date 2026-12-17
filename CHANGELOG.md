@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
 ### Added
 
 - First version of the LichtBlick integration (Germany, cloud): one device per electricity contract with the current, next, average, lowest and highest quarter-hour price.
@@ -28,4 +30,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, scenes, widget and weather driver of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-lichtblick/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-lichtblick/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-lichtblick/releases/tag/v1.1.0
