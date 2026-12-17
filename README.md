@@ -1,12 +1,10 @@
 # LichtBlick
 
-Contrats dont tarif dynamique
-
-_Intégration LichtBlick pour Gladys Assistant._
+LichtBlick contracts and dynamic electricity prices (Germany, cloud). _Intégration LichtBlick pour Gladys Assistant._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/gboulvin/gladys-lichtblick/issues).
+> Unofficial: LichtBlick has no public API, this uses the backend of its mobile app, which may change at any time.
 
 ## Install
 

@@ -1,20 +1,28 @@
 # LichtBlick
 
-Contrats dont tarif dynamique
+Contracts and dynamic electricity prices from LichtBlick, quarter by quarter.
 
 ## Installation
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **LichtBlick** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+In Gladys, open **Integrations**, then the external integrations store. Search for **LichtBlick** and click **Install**. Wait for the container to start.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and enter the e-mail and password of your LichtBlick customer account (Germany only). Use **Test the LichtBlick login** to check them. Optional settings: a contract number (empty = every electricity contract), the cheap price threshold in EUR/kWh and the refresh interval.
+
+The integration uses the same cloud service as the LichtBlick app. It is unofficial and LichtBlick may change it at any time. Your password stays in the integration container and is never logged.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Each electricity contract becomes a device with six price sensors in EUR/kWh: current price, next price, average, lowest and highest price of today, and average of tomorrow (available once LichtBlick publishes tomorrow's prices, usually in the afternoon). Prices are read every 15 minutes by default.
+
+## Scenes and dashboards
+
+**Triggers:** _Price below threshold_ (the current price just dropped under your threshold) and _Tomorrow's prices available_.
+
+**Action:** _Refresh the prices_ reads the prices now and returns the current price and the number of slots.
+
+**Widget:** _Electricity prices_ shows the current and next price and the lowest and highest price of the day.
 
 ## Help
 

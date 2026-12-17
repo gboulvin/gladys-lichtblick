@@ -1,21 +1,29 @@
 # LichtBlick
 
-Intégration LichtBlick pour Gladys Assistant.
+Contrats et prix dynamiques de l'électricité LichtBlick, quart d'heure par quart d'heure.
 
 ## Installation
 
-1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
-2. Cherchez **LichtBlick** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+Dans Gladys, ouvrez **Intégrations**, puis la boutique des intégrations externes. Cherchez **LichtBlick** et cliquez sur **Installer**. Attendez le démarrage du conteneur.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Ouvrez l'onglet **Configuration** et saisissez l'e-mail et le mot de passe de votre compte client LichtBlick (Allemagne uniquement). Le bouton **Tester la connexion LichtBlick** les vérifie. Réglages facultatifs : un numéro de contrat (vide = tous les contrats d'électricité), le seuil de prix bas en €/kWh et l'intervalle de rafraîchissement.
+
+L'intégration utilise le même service cloud que l'application LichtBlick. Il n'est pas officiel et LichtBlick peut le modifier à tout moment. Votre mot de passe reste dans le conteneur de l'intégration et n'est jamais écrit dans les logs.
 
 ## Utilisation
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+Chaque contrat d'électricité devient un appareil avec six capteurs de prix en €/kWh : prix actuel, prix suivant, moyenne, minimum et maximum du jour, et moyenne de demain (disponible quand LichtBlick publie les prix de demain, en général l'après-midi). Les prix sont lus toutes les 15 minutes par défaut.
+
+## Scènes et tableaux de bord
+
+**Déclencheurs :** _Prix sous le seuil_ (le prix actuel vient de passer sous votre seuil) et _Prix de demain disponibles_.
+
+**Action :** _Rafraîchir les prix_ lit les prix tout de suite et renvoie le prix actuel et le nombre de créneaux.
+
+**Widget :** _Prix de l'électricité_ affiche le prix actuel et suivant, ainsi que le minimum et le maximum du jour.
 
 ## Aide
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-lichtblick/issues).
+Une question ou un problème ? Demandez sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez un ticket sur le [dépôt GitHub](https://github.com/gboulvin/gladys-lichtblick/issues).
