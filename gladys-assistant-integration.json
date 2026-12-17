@@ -3,177 +3,358 @@
   "type": "device",
   "name": "LichtBlick",
   "description": {
-    "en": "Contrats dont tarif dynamique",
-    "fr": "Intégration LichtBlick pour Gladys Assistant.",
-    "de": "LichtBlick-Integration für Gladys Assistant.",
-    "es": "Integración de LichtBlick para Gladys Assistant."
+    "en": "LichtBlick contracts and dynamic electricity prices, quarter by quarter",
+    "fr": "Contrats LichtBlick et prix dynamiques de l'électricité, quart d'heure par quart d'heure",
+    "de": "LichtBlick-Verträge und dynamische Strompreise im Viertelstundentakt",
+    "es": "Contratos LichtBlick y precios dinámicos de la electricidad cada cuarto de hora"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-lichtblick:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-lichtblick/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with your LichtBlick customer account. The integration reads your electricity contracts and their dynamic tariff prices through the same cloud service as the LichtBlick app (unofficial, it may change).",
+        "fr": "Connectez-vous avec votre compte client LichtBlick. L'intégration lit vos contrats d'électricité et les prix du tarif dynamique via le même service cloud que l'application LichtBlick (non officiel, il peut changer).",
+        "de": "Melde dich mit deinem LichtBlick-Kundenkonto an. Die Integration liest deine Stromverträge und die Preise des dynamischen Tarifs über denselben Cloud-Dienst wie die LichtBlick-App (inoffiziell, kann sich ändern).",
+        "es": "Inicia sesión con tu cuenta de cliente LichtBlick. La integración lee tus contratos de electricidad y los precios de la tarifa dinámica mediante el mismo servicio en la nube que la app de LichtBlick (no oficial, puede cambiar)."
+      }
     },
     {
-      "key": "latitude",
+      "key": "email",
+      "type": "text",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
+      },
+      "description": {
+        "en": "E-mail of your LichtBlick account.",
+        "fr": "E-mail de votre compte LichtBlick.",
+        "de": "E-Mail deines LichtBlick-Kontos.",
+        "es": "Correo de tu cuenta LichtBlick."
+      },
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      },
+      "required": true
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "description": {
+        "en": "Password of your LichtBlick account.",
+        "fr": "Mot de passe de votre compte LichtBlick.",
+        "de": "Passwort deines LichtBlick-Kontos.",
+        "es": "Contraseña de tu cuenta LichtBlick."
+      },
+      "required": true
+    },
+    {
+      "key": "contract_id",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Contract number (optional)",
+        "fr": "Numéro de contrat (facultatif)",
+        "de": "Vertragsnummer (optional)",
+        "es": "Número de contrato (opcional)"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Leave empty to add every electricity contract of the account.",
+        "fr": "Laissez vide pour ajouter tous les contrats d'électricité du compte.",
+        "de": "Leer lassen, um alle Stromverträge des Kontos hinzuzufügen.",
+        "es": "Déjalo vacío para añadir todos los contratos de electricidad de la cuenta."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "min": 0
+    },
+    {
+      "key": "cheap_threshold",
+      "type": "number",
+      "label": {
+        "en": "Cheap price threshold (EUR/kWh)",
+        "fr": "Seuil de prix bas (€/kWh)",
+        "de": "Schwelle für günstigen Preis (EUR/kWh)",
+        "es": "Umbral de precio bajo (€/kWh)"
+      },
+      "description": {
+        "en": "The 'price below threshold' trigger fires when the current price drops under this value.",
+        "fr": "Le déclencheur « prix sous le seuil » se lance quand le prix actuel passe sous cette valeur.",
+        "de": "Der Auslöser „Preis unter Schwelle“ startet, wenn der aktuelle Preis unter diesen Wert fällt.",
+        "es": "El disparador «precio bajo el umbral» se activa cuando el precio actual baja de este valor."
+      },
+      "required": false,
+      "default": 0.2,
+      "min": -1,
+      "max": 5
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often prices are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des prix, en secondes (une minute minimum).",
+        "de": "Wie oft die Preise gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de los precios, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 900,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_login",
+      "label": {
+        "en": "Test the LichtBlick login",
+        "fr": "Tester la connexion LichtBlick",
+        "de": "LichtBlick-Anmeldung testen",
+        "es": "Probar la conexión con LichtBlick"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "price_below_threshold",
+      "label": {
+        "en": "Price below threshold",
+        "fr": "Prix sous le seuil",
+        "de": "Preis unter Schwelle",
+        "es": "Precio bajo el umbral"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The current price just dropped under the cheap price threshold.",
+        "fr": "Le prix actuel vient de passer sous le seuil de prix bas.",
+        "de": "Der aktuelle Preis ist gerade unter die Schwelle für günstige Preise gefallen.",
+        "es": "El precio actual acaba de bajar del umbral de precio bajo."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Contract",
+            "fr": "Contrat",
+            "de": "Vertrag",
+            "es": "Contrato"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price (EUR/kWh)",
+            "fr": "Prix (€/kWh)",
+            "de": "Preis (EUR/kWh)",
+            "es": "Precio (€/kWh)"
+          }
+        },
+        {
+          "key": "threshold",
+          "type": "number",
+          "label": {
+            "en": "Threshold (EUR/kWh)",
+            "fr": "Seuil (€/kWh)",
+            "de": "Schwelle (EUR/kWh)",
+            "es": "Umbral (€/kWh)"
+          }
+        },
+        {
+          "key": "until",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Price valid until",
+            "fr": "Prix valable jusqu'à",
+            "de": "Preis gültig bis",
+            "es": "Precio válido hasta"
+          }
+        }
+      ]
+    },
+    {
+      "key": "tomorrow_prices_available",
+      "label": {
+        "en": "Tomorrow's prices available",
+        "fr": "Prix de demain disponibles",
+        "de": "Preise für morgen verfügbar",
+        "es": "Precios de mañana disponibles"
+      },
+      "description": {
+        "en": "LichtBlick has published the prices of tomorrow.",
+        "fr": "LichtBlick a publié les prix de demain.",
+        "de": "LichtBlick hat die Preise für morgen veröffentlicht.",
+        "es": "LichtBlick ha publicado los precios de mañana."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Contract",
+            "fr": "Contrat",
+            "de": "Vertrag",
+            "es": "Contrato"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "slots",
+          "type": "number",
+          "label": {
+            "en": "Number of slots",
+            "fr": "Nombre de créneaux",
+            "de": "Anzahl Zeitfenster",
+            "es": "Número de franjas"
+          }
+        },
+        {
+          "key": "average",
+          "type": "number",
+          "label": {
+            "en": "Average (EUR/kWh)",
+            "fr": "Moyenne (€/kWh)",
+            "de": "Durchschnitt (EUR/kWh)",
+            "es": "Media (€/kWh)"
+          }
+        },
+        {
+          "key": "lowest",
+          "type": "number",
+          "label": {
+            "en": "Lowest (EUR/kWh)",
+            "fr": "Minimum (€/kWh)",
+            "de": "Niedrigster (EUR/kWh)",
+            "es": "Mínimo (€/kWh)"
+          }
+        },
+        {
+          "key": "highest",
+          "type": "number",
+          "label": {
+            "en": "Highest (EUR/kWh)",
+            "fr": "Maximum (€/kWh)",
+            "de": "Höchster (EUR/kWh)",
+            "es": "Máximo (€/kWh)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_prices",
+      "label": {
+        "en": "Refresh the prices",
+        "fr": "Rafraîchir les prix",
+        "de": "Preise aktualisieren",
+        "es": "Actualizar los precios"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the prices from LichtBlick now.",
+        "fr": "Lit les prix chez LichtBlick maintenant.",
+        "de": "Liest die Preise jetzt bei LichtBlick.",
+        "es": "Lee los precios de LichtBlick ahora."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Contract (first one if empty)",
+            "fr": "Contrat (le premier si vide)",
+            "de": "Vertrag (der erste, wenn leer)",
+            "es": "Contrato (el primero si está vacío)"
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "current_price",
+          "type": "number",
+          "label": {
+            "en": "Current price (EUR/kWh)",
+            "fr": "Prix actuel (€/kWh)",
+            "de": "Aktueller Preis (EUR/kWh)",
+            "es": "Precio actual (€/kWh)"
+          }
+        },
+        {
+          "key": "slots_today",
+          "type": "number",
+          "label": {
+            "en": "Slots today",
+            "fr": "Créneaux aujourd'hui",
+            "de": "Zeitfenster heute",
+            "es": "Franjas de hoy"
+          }
+        },
+        {
+          "key": "slots_tomorrow",
+          "type": "number",
+          "label": {
+            "en": "Slots tomorrow",
+            "fr": "Créneaux demain",
+            "de": "Zeitfenster morgen",
+            "es": "Franjas de mañana"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "prices",
+      "label": {
+        "en": "Electricity prices",
+        "fr": "Prix de l'électricité",
+        "de": "Strompreise",
+        "es": "Precios de la electricidad"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Current and next price, lowest and highest price of the day.",
+        "fr": "Prix actuel et suivant, minimum et maximum du jour.",
+        "de": "Aktueller und nächster Preis, niedrigster und höchster Preis des Tages.",
+        "es": "Precio actual y siguiente, mínimo y máximo del día."
+      },
+      "icon": "zap",
       "action_timeout_seconds": 15
     }
-  ]
+  ],
+  "countries": ["DE"]
 }

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b3d3a"/>
+      <stop offset="1" stop-color="#14665f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="400" cy="100" r="62" fill="#ffd23f"/>
+  <g stroke="#ffd23f" stroke-width="8" stroke-linecap="round">
+    <line x1="400" y1="2" x2="400" y2="-20"/><line x1="400" y1="198" x2="400" y2="220"/>
+    <line x1="302" y1="100" x2="280" y2="100"/><line x1="498" y1="100" x2="520" y2="100"/>
+    <line x1="331" y1="31" x2="316" y2="16"/><line x1="469" y1="169" x2="484" y2="184"/>
+    <line x1="469" y1="31" x2="484" y2="16"/><line x1="331" y1="169" x2="316" y2="184"/>
+  </g>
+  <g fill="#7fe0c4">
+    <rect x="150" y="390" width="40" height="60" rx="6"/><rect x="200" y="370" width="40" height="80" rx="6"/>
+    <rect x="250" y="405" width="40" height="45" rx="6"/><rect x="300" y="425" width="40" height="25" rx="6"/>
+    <rect x="350" y="415" width="40" height="35" rx="6"/><rect x="400" y="395" width="40" height="55" rx="6"/>
+    <rect x="450" y="360" width="40" height="90" rx="6"/><rect x="500" y="340" width="40" height="110" rx="6"/>
+    <rect x="550" y="375" width="40" height="75" rx="6"/><rect x="600" y="400" width="40" height="50" rx="6"/>
+  </g>
+  <text x="400" y="260" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="64" font-weight="bold" fill="#ffffff">LichtBlick</text>
+  <text x="400" y="320" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" fill="#c8f2e6">Dynamic electricity prices</text>
+</svg>

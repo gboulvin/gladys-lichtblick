@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the LichtBlick integration, created from the Gladys JavaScript template.
+- First version of the LichtBlick integration (Germany, cloud): one device per electricity contract with the current, next, average, lowest and highest quarter-hour price.
+- Scene triggers `price_below_threshold` and `tomorrow_prices_available`, scene action `refresh_prices`, dashboard widget `prices`, and a "Test the LichtBlick login" button.
+- Documentation in English, French, German and Spanish.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is at its latest version (0.16.1, unchanged).
+
+### Removed
+
+- The demo devices, scenes, widget and weather driver of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-lichtblick/commits/main
