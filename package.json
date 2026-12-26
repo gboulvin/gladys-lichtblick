@@ -1,6 +1,6 @@
 {
   "name": "gladys-lichtblick",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "private": true,
   "description": "LichtBlick contracts and dynamic electricity prices for Gladys Assistant.",
   "type": "module",
