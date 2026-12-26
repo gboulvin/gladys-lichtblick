@@ -55,21 +55,29 @@ export class LichtBlickError extends Error {
   }
 }
 
+// Built once: Intl formatters hold native memory the GC does not see, so one
+// per call made the container's memory grow.
+const BERLIN_TIME_FORMAT = new Intl.DateTimeFormat('en-US', {
+  timeZone: TIME_ZONE,
+  hourCycle: 'h23',
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: 'numeric',
+  second: 'numeric',
+});
+const BERLIN_DATE_FORMAT = new Intl.DateTimeFormat('en-US', {
+  timeZone: TIME_ZONE,
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+});
+
 // Offset (ms) of Europe/Berlin from UTC at a given instant.
 function berlinOffsetMs(ts) {
   const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-US', {
-      timeZone: TIME_ZONE,
-      hourCycle: 'h23',
-      year: 'numeric',
-      month: 'numeric',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: 'numeric',
-      second: 'numeric',
-    })
-      .formatToParts(new Date(ts))
-      .map((p) => [p.type, Number(p.value)]),
+    BERLIN_TIME_FORMAT.formatToParts(new Date(ts)).map((p) => [p.type, Number(p.value)]),
   );
   const asUtc = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, 0);
   return asUtc - Math.floor(ts / 60000) * 60000;
@@ -82,14 +90,7 @@ function berlinOffsetMs(ts) {
  */
 export function berlinMidnight(nowMs, dayOffset = 0) {
   const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-US', {
-      timeZone: TIME_ZONE,
-      year: 'numeric',
-      month: 'numeric',
-      day: 'numeric',
-    })
-      .formatToParts(new Date(nowMs))
-      .map((p) => [p.type, Number(p.value)]),
+    BERLIN_DATE_FORMAT.formatToParts(new Date(nowMs)).map((p) => [p.type, Number(p.value)]),
   );
   const wallMs = Date.UTC(parts.year, parts.month - 1, parts.day + dayOffset);
   const guess = wallMs - berlinOffsetMs(wallMs);
